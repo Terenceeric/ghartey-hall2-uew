@@ -1,0 +1,970 @@
+<!-- index.html - Complete updated file with registration verification and reporting system -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghartey Hall Management System | UEW</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- QR Code Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/minified/html5-qrcode.min.js"></script>
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content glass-panel" style="max-width: 500px; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h2><i class="fas fa-shield-halded"></i> GHARTEY HALL · SECURE ACCESS</h2>
+                <p>University of Education, Winneba</p>
+            </div>
+            
+            <!-- Staff/Admin Login Form (Visible by default) -->
+            <form id="staffLoginForm" class="auth-form active">
+                <h3><i class="fas fa-lock"></i> STAFF/ADMIN LOGIN</h3>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="staffLoginEmail" placeholder="admin@ghartey.edu" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-key"></i> Password</label>
+                    <input type="password" id="staffLoginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="auth-btn"><i class="fas fa-sign-in-alt"></i> STAFF LOGIN</button>
+                <p class="auth-switch">Student? <a href="#" onclick="showStudentLogin(); return false;">Student Login →</a></p>
+                <p class="auth-switch">New Student? <a href="#" onclick="showStudentRegister(); return false;">Register as Student →</a></p>
+            </form>
+
+            <!-- Student Login Form -->
+            <form id="studentLoginForm" class="auth-form">
+                <h3><i class="fas fa-graduation-cap"></i> STUDENT LOGIN</h3>
+                <div class="form-group">
+                    <label><i class="fas fa-id-card"></i> Index Number</label>
+                    <input type="text" id="studentIndexNumber" placeholder="e.g., 12345678" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-key"></i> Password</label>
+                    <input type="password" id="studentPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="auth-btn"><i class="fas fa-sign-in-alt"></i> STUDENT LOGIN</button>
+                <p class="auth-switch">Staff/Admin? <a href="#" onclick="showStaffLogin(); return false;">Staff Login →</a></p>
+                <p class="auth-switch">New Student? <a href="#" onclick="showStudentRegister(); return false;">Register as Student →</a></p>
+            </form>
+
+            <!-- Student Registration Form -->
+            <form id="studentRegisterForm" class="auth-form">
+                <h3><i class="fas fa-user-plus"></i> STUDENT REGISTRATION</h3>
+                <div style="max-height: 500px; overflow-y: auto; padding-right: 10px;">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="studentRegName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-id-card"></i> Index Number</label>
+                        <input type="text" id="studentRegIndex" placeholder="e.g., 12345678" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-venus-mars"></i> Gender</label>
+                        <select id="studentRegGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-door-open"></i> Room Number</label>
+                        <input type="text" id="studentRegRoom" placeholder="e.g., B-101" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-building"></i> Department</label>
+                        <input type="text" id="studentRegDepartment" placeholder="e.g., Computer Science" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-graduation-cap"></i> Program</label>
+                        <input type="text" id="studentRegProgram" placeholder="e.g., BSc Information Technology" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-layer-group"></i> Level</label>
+                        <select id="studentRegLevel" required>
+                            <option value="">Select Level</option>
+                            <option value="100">100 Level</option>
+                            <option value="200">200 Level</option>
+                            <option value="300">300 Level</option>
+                            <option value="400">400 Level</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="studentRegEmail" placeholder="student@uew.edu.gh" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Academic Year</label>
+                        <input type="text" id="studentRegAcademicYear" placeholder="2024/2025" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-home"></i> Status</label>
+                        <select id="studentRegStatus" required>
+                            <option value="">Select Status</option>
+                            <option value="Residential">Residential</option>
+                            <option value="Non-residential">Non-residential</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-camera"></i> Picture Upload</label>
+                        <input type="file" id="studentRegPicture" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-receipt"></i> Payment Slip Upload</label>
+                        <input type="file" id="studentRegPaymentSlip" accept="image/*,.pdf">
+                    </div>
+                    <h4 style="margin: 15px 0 10px; color: var(--glow-blue);"><i class="fas fa-phone-alt"></i> Guardian/Parent Details (Emergency)</h4>
+                    <div class="form-group">
+                        <label><i class="fas fa-user-friends"></i> Contact Person Name</label>
+                        <input type="text" id="studentRegGuardianName" placeholder="Guardian's full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt"></i> Address</label>
+                        <input type="text" id="studentRegGuardianAddress" placeholder="Residential address" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Telephone/Mobile Number</label>
+                        <input type="tel" id="studentRegGuardianPhone" placeholder="024XXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-key"></i> Password (for login)</label>
+                        <input type="password" id="studentRegPassword" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <button type="submit" class="auth-btn"><i class="fas fa-check-circle"></i> REGISTER AS STUDENT</button>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="showStudentLogin(); return false;">Student Login</a></p>
+                <p class="auth-switch">Staff/Admin? <a href="#" onclick="showStaffLogin(); return false;">Staff Login →</a></p>
+            </form>
+
+            <!-- Demo Credentials -->
+            <div class="demo-creds">
+                <p><i class="fas fa-flask"></i> Demo Access:</p>
+                <p>👑 Admin: admin@ghartey.edu / admin123</p>
+                <p>👤 User: user@ghartey.edu / user123</p>
+                <p>🎓 Student: Register first or use demo student (register with index: 12345678)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Content (Hidden until login) -->
+    <div id="appContent" style="display: none;">
+        <!-- User Info Bar -->
+        <div class="user-bar">
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span id="currentUser">Loading...</span>
+                <span class="role-badge" id="userRole">role</span>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button id="toggleDarkModeBtn" class="dark-mode-toggle-btn">
+                    <i class="fas fa-moon"></i> DARK MODE
+                </button>
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> LOGOUT</button>
+            </div>
+        </div>
+
+        <div class="hall-title">
+            <h1><i class="fas fa-building" style="margin-right: 12px; color: var(--glow-purple);"></i>GHARTEY HALL MANAGEMENT SYSTEM</h1>
+            <span class="badge"><i class="fas fa-shield-alt"></i> UEW · Winneba</span>
+        </div>
+
+        <!-- MAIN MENU PAGE (Shown after login) -->
+        <div id="menuPage" class="menu-page">
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+
+        <!-- MODULE CONTAINER (Shows selected module) -->
+        <div id="moduleContainer" style="display: none;">
+            <button id="backToMenuBtn" class="back-to-menu-btn">
+                <i class="fas fa-arrow-left"></i> BACK TO MENU
+            </button>
+            <div id="moduleContent"></div>
+        </div>
+
+        <!-- ==================== INVENTORY MODULE (Original Combined) ==================== -->
+        <div id="inventoryModule" class="module-content" style="display: none;">
+            <!-- Inventory Module Tabs -->
+            <div class="inventory-module-tabs">
+                <button class="inventory-tab-btn active-tab" data-tab="inventory-main">
+                    <i class="fas fa-warehouse"></i> INVENTORY
+                </button>
+                <button class="inventory-tab-btn" data-tab="item-search">
+                    <i class="fas fa-search"></i> ITEM SEARCH & REQUEST
+                </button>
+                <button class="inventory-tab-btn" data-tab="manage-stock" id="manageStockTabBtnModule" style="display: none;">
+                    <i class="fas fa-tools"></i> MANAGE STOCK
+                </button>
+                <button class="inventory-tab-btn" data-tab="analytics-dashboard" id="analyticsTabBtnModule" style="display: none;">
+                    <i class="fas fa-chart-line"></i> ANALYTICS
+                </button>
+                <div class="inventory-module-actions">
+                    <button id="scanQRBtnModule" class="qr-scan-btn"><i class="fas fa-qrcode"></i> SCAN QR</button>
+                    <button id="refreshDataBtnModule" class="refresh-btn" style="display: none;"><i class="fas fa-sync-alt"></i> REFRESH</button>
+                </div>
+            </div>
+            
+            <div id="inventoryMainTab" class="inventory-tab-content active-tab-content">
+                <div class="main-inventory">
+                    <div class="metric-grid" id="netTotalContainer">
+                        <div class="metric-card">
+                            <div class="metric-label"><i class="fas fa-layer-group" style="margin-right: 5px;"></i> TOTAL NET ITEMS (ALL)</div>
+                            <div class="metric-value" id="globalNetValue">0</div>
+                            <span class="metric-unit">units</span>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label"><i class="fas fa-arrows-spin"></i> ACTIVE ITEMS</div>
+                            <div class="metric-value" id="activeItemCount">0</div>
+                            <span class="metric-unit">types</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-panels">
+                        <div class="glass-panel inventory-table-panel">
+                            <h2 style="margin-bottom: 18px; display: flex; gap: 10px; justify-content: space-between; align-items: center;">
+                                <span><i class="fas fa-list-ul" style="color: var(--glow-blue);"></i> MASTER STOCK · REAL TIME</span>
+                                <div class="table-actions" id="tableAdminActions" style="display: none;">
+                                    <button id="bulkDeleteBtn" class="table-action-btn danger-glow" style="padding: 8px 16px; font-size: 0.9rem;">
+                                        <i class="fas fa-trash-alt"></i> DELETE SELECTED
+                                    </button>
+                                </div>
+                            </h2>
+                            <div class="table-wrapper">
+                                <table class="inventory-table" id="inventoryTable">
+                                    <thead>
+                                        <tr>
+                                            <th id="adminCheckboxHeader" style="width: 40px; display: none;"><input type="checkbox" id="selectAllCheckbox"></th>
+                                            <th>Item</th><th>Initial</th><th>New in</th><th>Returned</th><th>Taken out</th><th>Net avail.</th><th>Last update</th>
+                                            <th id="adminActionsHeader" style="display: none;">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tableBody"></tbody>
+                                </table>
+                            </div>
+                            <div style="margin-top: 20px; font-style: italic; color: var(--text-secondary);">
+                                <i class="fas fa-sync fa-spin" style="margin-right: 6px;"></i> net = initial + new + returned – taken out
+                            </div>
+                        </div>
+
+                        <div class="control-panel">
+                            <div class="tracker-card" id="trackerCard">
+                                <div class="tracker-title">
+                                    <i class="fas fa-satellite-dish"></i> LIVE TRACKER : <span id="trackerItemName">select item</span>
+                                </div>
+                                <div class="tracker-grid" id="trackerContent">
+                                    <div class="tracker-item"><span class="tracker-label">BROUGHT IN (first)</span><div class="tracker-value" id="trackBrought">—</div></div>
+                                    <div class="tracker-item"><span class="tracker-label">LAST IN (new/return)</span><div class="tracker-value" id="trackLastIn">—</div></div>
+                                    <div class="tracker-item"><span class="tracker-label">LAST TAKEN OUT</span><div class="tracker-value" id="trackTakenOut">—</div></div>
+                                    <div class="tracker-item"><span class="tracker-label">RESPONSIBLE</span><div class="tracker-value responsible-highlight" id="trackResponsible">—</div></div>
+                                    <div class="tracker-item"><span class="tracker-label">REASON</span><div class="tracker-value" id="trackReason">—</div></div>
+                                    <div class="tracker-item"><span class="tracker-label">TAKEN TO</span><div class="tracker-value" id="trackTakenTo">—</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="itemSearchTab" class="inventory-tab-content">
+                <div class="glass-panel" style="padding: 25px; margin-bottom: 25px;">
+                    <h2 style="margin-bottom: 20px;"><i class="fas fa-search" style="color: var(--glow-blue);"></i> ITEM SEARCH & REQUEST</h2>
+                    <div class="search-box" style="margin-bottom: 20px;">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search item (e.g. Projector, Desk...)" value="">
+                        <button id="searchBtn"><i class="fas fa-radar"></i> FIND</button>
+                    </div>
+                    <div id="selectedItemPanel" class="selected-item-panel" style="display: none;">
+                        <div class="selected-item-header">
+                            <h4><i class="fas fa-box-open"></i> <span id="selectedItemName">-</span></h4>
+                            <span class="item-category" id="selectedItemCategory"></span>
+                        </div>
+                        <div class="selected-item-details">
+                            <div class="detail-row"><span class="detail-label">Available Net:</span><span class="detail-value highlight-net" id="selectedItemNet">0</span></div>
+                            <div class="detail-row"><span class="detail-label">Location:</span><span class="detail-value" id="selectedItemLocation">Main Store</span></div>
+                        </div>
+                        <div class="request-form">
+                            <div class="form-row">
+                                <div class="input-group"><label for="requestQuantity"><i class="fas fa-calculator"></i> Quantity:</label><input type="number" id="requestQuantity" min="1" value="1" class="quantity-input"></div>
+                                <div class="input-group"><label for="requestResponsible"><i class="fas fa-user"></i> Your Name:</label><input type="text" id="requestResponsible" placeholder="Enter your name" class="responsible-input"></div>
+                            </div>
+                            <div class="form-row" id="requestReasonLocationRow">
+                                <div class="input-group"><label for="requestReason"><i class="fas fa-question-circle"></i> Reason for taking:</label><input type="text" id="requestReason" placeholder="e.g., Lecture, Event, Maintenance" class="responsible-input"></div>
+                                <div class="input-group"><label for="requestTakeLocation"><i class="fas fa-map-marker-alt"></i> Location taken to:</label><input type="text" id="requestTakeLocation" placeholder="e.g., Room 203, Auditorium" class="responsible-input"></div>
+                            </div>
+                            <div class="form-actions"><button id="requestTakeOutBtn" class="request-btn"><i class="fas fa-arrow-right-from-bracket"></i> REQUEST TAKE OUT</button><div id="requestStatus" class="request-status"></div></div>
+                        </div>
+                    </div>
+                    <div id="noSelectionMessage" class="no-selection-message"><i class="fas fa-arrow-up"></i><p>Search for an item above to request</p></div>
+                </div>
+                <div class="glass-panel" style="padding: 25px;">
+                    <h2 style="margin-bottom: 18px;"><span><i class="fas fa-list-ul" style="color: var(--glow-blue);"></i> MASTER STOCK · REAL TIME</span></h2>
+                    <div class="table-wrapper"><table class="inventory-table" id="inventoryTable2"><thead><tr><th>Item</th><th>Initial</th><th>New in</th><th>Returned</th><th>Taken out</th><th>Net avail.</th><th>Last update</th></tr></thead><tbody id="tableBody2"></tbody></table></div>
+                    <div style="margin-top: 20px; font-style: italic; color: var(--text-secondary);"><i class="fas fa-sync fa-spin" style="margin-right: 6px;"></i> net = initial + new + returned – taken out</div>
+                </div>
+            </div>
+            
+            <div id="manageStockTab" class="inventory-tab-content">
+                <div class="glass-panel" style="padding: 25px; margin-bottom: 25px;">
+                    <h2 style="margin-bottom: 20px;"><i class="fas fa-tools" style="color: var(--glow-purple);"></i> MANAGE STOCK · ADMIN</h2>
+                    <div class="action-forms" id="adminFormsMoved">
+                        <div class="mini-form"><h3><i class="fas fa-plus-circle" style="color: #00e5b0;"></i> Add new item - ADMIN</h3><div class="form-row"><input type="text" id="newItemName" placeholder="Name e.g. Laptop" value=""><input type="number" id="newItemInit" placeholder="Initial qty" value="1" min="1"><input type="text" id="newItemCategory" placeholder="Category" value="General"><input type="text" id="newItemLocation" placeholder="Location" value="Main Store"></div><div class="form-row"><button id="addNewItemBtn" style="flex: 1;"><i class="fas fa-database"></i> CREATE ITEM</button></div></div>
+                        <div class="mini-form"><h3><i class="fas fa-edit" style="color: var(--glow-purple);"></i> Edit Selected Item - ADMIN</h3><div class="form-row"><select id="editItemSelect"><option value="">— choose item to edit —</option></select></div><div id="editFormFields" style="display: none;"><div class="form-row"><input type="text" id="editItemName" placeholder="Item name"><input type="number" id="editItemInitial" placeholder="Initial qty" min="0"></div><div class="form-row"><input type="text" id="editItemCategory" placeholder="Category"><input type="text" id="editItemLocation" placeholder="Location"></div><div class="form-row"><button id="updateItemBtn" style="background: var(--glow-purple); color: white; border: none;"><i class="fas fa-save"></i> UPDATE ITEM</button><button id="deleteItemBtn" class="danger-glow"><i class="fas fa-trash-alt"></i> DELETE ITEM</button></div></div></div>
+                        <div class="mini-form"><h3><i class="fas fa-arrow-right-to-bracket" style="color: #2ad4e3;"></i> Stock Movements - ADMIN</h3><div class="form-row"><select id="inOutItemSelect"><option value="">— choose item —</option></select><input type="number" id="inOutQty" placeholder="Qty" value="1" min="1"></div><div class="form-row"><input type="text" id="responsibleField" placeholder="Responsible name" value="Admin"><button id="newInBtn"><i class="fas fa-boxes"></i> Brought new</button><button id="returnedBtn" style="border-color: #00e5b0; color:#00e5b0;"><i class="fas fa-rotate-left"></i> Returned</button></div><div class="form-row"><button id="takenOutBtn" class="danger-glow"><i class="fas fa-arrow-right-from-bracket"></i> Taken out</button></div></div>
+                    </div>
+                </div>
+                <div class="glass-panel" style="padding: 25px;">
+                    <h2 style="margin-bottom: 18px;"><span><i class="fas fa-list-ul" style="color: var(--glow-blue);"></i> MASTER STOCK · REAL TIME</span></h2>
+                    <div class="table-wrapper"><table class="inventory-table" id="inventoryTable3"><thead><tr><th>Item</th><th>Initial</th><th>New in</th><th>Returned</th><th>Taken out</th><th>Net avail.</th><th>Last update</th></tr></thead><tbody id="tableBody3"></tbody></table></div>
+                    <div style="margin-top: 20px; font-style: italic; color: var(--text-secondary);"><i class="fas fa-sync fa-spin" style="margin-right: 6px;"></i> net = initial + new + returned – taken out</div>
+                </div>
+            </div>
+            
+            <div id="analyticsDashboardTab" class="inventory-tab-content">
+                <div class="analytics-dashboard">
+                    <div class="analytics-header">
+                        <h2><i class="fas fa-chart-pie"></i> ADVANCED ANALYTICS DASHBOARD</h2>
+                        <div class="analytics-controls">
+                            <select id="analyticsTimeRange" class="analytics-select">
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                                <option value="365">Last year</option>
+                                <option value="all">All time</option>
+                            </select>
+                            <button id="refreshAnalyticsBtn" class="analytics-refresh-btn">
+                                <i class="fas fa-sync-alt"></i> UPDATE
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="analytics-metric-grid">
+                        <div class="analytics-metric-card">
+                            <div class="analytics-metric-icon"><i class="fas fa-exchange-alt"></i></div>
+                            <div class="analytics-metric-content">
+                                <div class="analytics-metric-label">Total Transactions</div>
+                                <div class="analytics-metric-value" id="totalTransactions">0</div>
+                            </div>
+                        </div>
+                        <div class="analytics-metric-card">
+                            <div class="analytics-metric-icon"><i class="fas fa-arrow-right-from-bracket"></i></div>
+                            <div class="analytics-metric-content">
+                                <div class="analytics-metric-label">Items Taken Out</div>
+                                <div class="analytics-metric-value" id="totalTakenOut">0</div>
+                            </div>
+                        </div>
+                        <div class="analytics-metric-card">
+                            <div class="analytics-metric-icon"><i class="fas fa-rotate-left"></i></div>
+                            <div class="analytics-metric-content">
+                                <div class="analytics-metric-label">Items Returned</div>
+                                <div class="analytics-metric-value" id="totalReturned">0</div>
+                            </div>
+                        </div>
+                        <div class="analytics-metric-card">
+                            <div class="analytics-metric-icon"><i class="fas fa-boxes"></i></div>
+                            <div class="analytics-metric-content">
+                                <div class="analytics-metric-label">New Items Added</div>
+                                <div class="analytics-metric-value" id="totalNewIn">0</div>
+                            </div>
+                        </div>
+                        <div class="analytics-metric-card">
+                            <div class="analytics-metric-icon"><i class="fas fa-users"></i></div>
+                            <div class="analytics-metric-content">
+                                <div class="analytics-metric-label">Active Users</div>
+                                <div class="analytics-metric-value" id="activeUsers">0</div>
+                            </div>
+                        </div>
+                        <div class="analytics-metric-card">
+                            <div class="analytics-metric-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div class="analytics-metric-content">
+                                <div class="analytics-metric-label">Low Stock Items</div>
+                                <div class="analytics-metric-value" id="lowStockItems">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-charts-row">
+                        <div class="analytics-chart-container">
+                            <h3><i class="fas fa-chart-bar"></i> Item Usage Trends</h3>
+                            <canvas id="usageTrendsChart"></canvas>
+                        </div>
+                        <div class="analytics-chart-container">
+                            <h3><i class="fas fa-chart-pie"></i> Category Distribution</h3>
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="analytics-charts-row">
+                        <div class="analytics-chart-container">
+                            <h3><i class="fas fa-chart-line"></i> Transaction History</h3>
+                            <canvas id="transactionChart"></canvas>
+                        </div>
+                        <div class="analytics-chart-container">
+                            <h3><i class="fas fa-fire"></i> Most Requested Items</h3>
+                            <canvas id="popularItemsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="analytics-table-container">
+                        <h3><i class="fas fa-exclamation-circle"></i> LOW STOCK ALERTS (Net < 3)</h3>
+                        <div class="table-wrapper">
+                            <table class="analytics-table">
+                                <thead><tr><th>Item Name</th><th>Category</th><th>Current Net</th><th>Location</th><th>Status</th><th>Action</th></tr></thead>
+                                <tbody id="lowStockTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="analytics-table-container">
+                        <h3><i class="fas fa-trophy"></i> TOP USERS BY ACTIVITY</h3>
+                        <div class="table-wrapper">
+                            <table class="analytics-table">
+                                <thead><tr><th>User Name</th><th>Role</th><th>Total Transactions</th><th>Items Taken</th><th>Items Returned</th><th>Last Active</th></tr></thead>
+                                <tbody id="topUsersTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDENT RECORDS MODULE (with edit/delete functionality and verification tabs) -->
+        <div id="studentRecordsModule" class="module-content" style="display: none;">
+            <div class="glass-panel" style="padding: 25px;">
+                <h2 style="margin-bottom: 20px;"><i class="fas fa-users" style="color: var(--glow-blue);"></i> REGISTERED STUDENTS · GHARTEY HALL</h2>
+                
+                <!-- Verification Filter Tabs -->
+                <div class="verification-tabs">
+                    <button class="verification-tab-btn active-verif-tab" data-verif-status="all">ALL STUDENTS</button>
+                    <button class="verification-tab-btn" data-verif-status="pending">PENDING APPROVAL</button>
+                    <button class="verification-tab-btn" data-verif-status="approved">APPROVED</button>
+                    <button class="verification-tab-btn" data-verif-status="disapproved">DISAPPROVED</button>
+                </div>
+                
+                <div class="search-box" style="margin-bottom: 20px;">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="studentSearchInput" placeholder="Search by name, index number, room..." value="">
+                    <button id="studentSearchBtn"><i class="fas fa-radar"></i> SEARCH</button>
+                </div>
+                <div class="table-wrapper" style="max-height: 600px;">
+                    <table class="inventory-table" id="studentRecordsTable">
+                        <thead>
+                            <tr><th>Photo</th><th>Name</th><th>Index No.</th><th>Gender</th><th>Room</th><th>Department</th><th>Program</th><th>Level</th><th>Email</th><th>Status</th><th>Verification</th><th>Guardian</th><th>Contact</th><th>Payment Slip</th><th>Registered</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="studentRecordsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Student Modal -->
+        <div id="editStudentModal" class="modal" style="display: none; z-index: 2000;">
+            <div class="modal-content glass-panel" style="max-width: 600px; max-height: 90vh; overflow-y: auto;">
+                <div class="modal-header">
+                    <h2><i class="fas fa-edit"></i> EDIT STUDENT RECORD</h2>
+                </div>
+                <form id="editStudentForm">
+                    <input type="hidden" id="editStudentId">
+                    <div class="form-group"><label>Full Name</label><input type="text" id="editStudentFullName" required></div>
+                    <div class="form-group"><label>Index Number</label><input type="text" id="editStudentIndexNum" required></div>
+                    <div class="form-group"><label>Gender</label><select id="editStudentGenderSelect"><option value="Male">Male</option><option value="Female">Female</option></select></div>
+                    <div class="form-group"><label>Room Number</label><input type="text" id="editStudentRoomNum" required></div>
+                    <div class="form-group"><label>Department</label><input type="text" id="editStudentDept" required></div>
+                    <div class="form-group"><label>Program</label><input type="text" id="editStudentProg" required></div>
+                    <div class="form-group"><label>Level</label><select id="editStudentLevelSelect"><option value="100">100</option><option value="200">200</option><option value="300">300</option><option value="400">400</option></select></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="editStudentEmailAddr" required></div>
+                    <div class="form-group"><label>Academic Year</label><input type="text" id="editStudentAcadYear" required></div>
+                    <div class="form-group"><label>Status</label><select id="editStudentStatusSelect"><option value="Residential">Residential</option><option value="Non-residential">Non-residential</option></select></div>
+                    <div class="form-group"><label>Guardian Name</label><input type="text" id="editStudentGuardName" required></div>
+                    <div class="form-group"><label>Guardian Address</label><input type="text" id="editStudentGuardAddr" required></div>
+                    <div class="form-group"><label>Guardian Phone</label><input type="text" id="editStudentGuardPhoneNum" required></div>
+                    <div class="form-row">
+                        <button type="submit" class="auth-btn"><i class="fas fa-save"></i> SAVE CHANGES</button>
+                        <button type="button" id="closeEditModalBtn" class="auth-btn" style="background: transparent; border: 1px solid var(--danger-glow);">CANCEL</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Verify Student Modal -->
+        <div id="verifyStudentModal" class="modal" style="display: none; z-index: 2000;">
+            <div class="modal-content glass-panel" style="max-width: 500px;">
+                <div class="modal-header">
+                    <h2><i class="fas fa-check-circle"></i> VERIFY STUDENT REGISTRATION</h2>
+                    <p id="verifyStudentName"></p>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-tasks"></i> Verification Status</label>
+                    <select id="verificationStatusSelect" class="form-control">
+                        <option value="approved">Approve Registration</option>
+                        <option value="disapproved">Disapprove Registration</option>
+                    </select>
+                </div>
+                <div class="form-group" id="disapproveReasonGroup" style="display: none;">
+                    <label><i class="fas fa-comment-dots"></i> Reason for Disapproval</label>
+                    <textarea id="disapproveReason" rows="3" placeholder="Please provide reason for disapproval..." class="form-control" style="width:100%; background:rgba(0,0,0,0.5); border:1px solid var(--glass-edge); border-radius:12px; padding:12px; color:white;"></textarea>
+                </div>
+                <div class="form-row">
+                    <button id="submitVerificationBtn" class="auth-btn"><i class="fas fa-save"></i> SUBMIT VERIFICATION</button>
+                    <button id="closeVerifyModalBtn" class="auth-btn" style="background: transparent; border: 1px solid var(--danger-glow);">CANCEL</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPLAINTS MANAGEMENT MODULE -->
+        <div id="complaintsManagementModule" class="module-content" style="display: none;">
+            <div class="glass-panel" style="padding: 25px; margin-bottom: 25px;">
+                <h2 style="margin-bottom: 20px;"><i class="fas fa-clipboard-list" style="color: var(--glow-blue);"></i> COMPLAINTS MANAGEMENT · RECEIVED ISSUES</h2>
+                <div class="table-wrapper" style="max-height: 500px;">
+                    <table class="inventory-table" id="complaintsTable">
+                        <thead>
+                            <tr><th>ID</th><th>Student</th><th>Index No.</th><th>Room</th><th>Category</th><th>Issue Description</th><th>Location</th><th>Status</th><th>Submitted</th><th>Acknowledged By</th><th>Est. Fix Time</th><th>Updates</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="complaintsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- USER MANAGEMENT MODULE (Admin only) -->
+        <div id="userManagementModule" class="module-content" style="display: none;">
+            <div class="glass-panel" style="padding: 25px; margin-bottom: 25px;">
+                <h2 style="margin-bottom: 20px;"><i class="fas fa-user-plus" style="color: var(--glow-blue);"></i> CREATE NORMAL USER ACCOUNT</h2>
+                <form id="createUserForm">
+                    <div class="form-row">
+                        <div class="input-group"><label>Full Name</label><input type="text" id="newUserName" placeholder="Full Name" required></div>
+                        <div class="input-group"><label>Email</label><input type="email" id="newUserEmail" placeholder="user@ghartey.edu" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group"><label>Password</label><input type="password" id="newUserPassword" placeholder="••••••••" required></div>
+                        <div class="input-group"><label>Confirm Password</label><input type="password" id="newUserConfirmPassword" placeholder="••••••••" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group"><label>Role</label><select id="newUserRole">
+                            <option value="user">Normal User</option>
+                        </select></div>
+                    </div>
+                    <button type="submit" class="auth-btn"><i class="fas fa-user-plus"></i> CREATE USER ACCOUNT</button>
+                    <div id="createUserStatus" class="request-status" style="margin-top: 15px; display: none;"></div>
+                </form>
+            </div>
+
+            <div class="glass-panel" style="padding: 25px; margin-bottom: 25px;">
+                <h2 style="margin-bottom: 20px;"><i class="fas fa-users" style="color: var(--glow-blue);"></i> REGISTER STUDENT (ADMIN)</h2>
+                <form id="adminRegisterStudentForm">
+                    <div style="max-height: 400px; overflow-y: auto; padding-right: 10px;">
+                        <div class="form-group"><label>Full Name</label><input type="text" id="adminStudentName" required></div>
+                        <div class="form-group"><label>Index Number</label><input type="text" id="adminStudentIndex" required></div>
+                        <div class="form-group"><label>Gender</label><select id="adminStudentGender"><option value="Male">Male</option><option value="Female">Female</option></select></div>
+                        <div class="form-group"><label>Room Number</label><input type="text" id="adminStudentRoom" required></div>
+                        <div class="form-group"><label>Department</label><input type="text" id="adminStudentDepartment" required></div>
+                        <div class="form-group"><label>Program</label><input type="text" id="adminStudentProgram" required></div>
+                        <div class="form-group"><label>Level</label><select id="adminStudentLevel"><option value="100">100</option><option value="200">200</option><option value="300">300</option><option value="400">400</option></select></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="adminStudentEmail" required></div>
+                        <div class="form-group"><label>Academic Year</label><input type="text" id="adminStudentAcademicYear" placeholder="2024/2025" required></div>
+                        <div class="form-group"><label>Status</label><select id="adminStudentStatus"><option value="Residential">Residential</option><option value="Non-residential">Non-residential</option></select></div>
+                        <div class="form-group"><label>Password</label><input type="text" id="adminStudentPassword" placeholder="default password" value="student123" required></div>
+                        <h4>Guardian Details</h4>
+                        <div class="form-group"><label>Guardian Name</label><input type="text" id="adminStudentGuardianName" required></div>
+                        <div class="form-group"><label>Guardian Address</label><input type="text" id="adminStudentGuardianAddress" required></div>
+                        <div class="form-group"><label>Guardian Phone</label><input type="text" id="adminStudentGuardianPhone" required></div>
+                    </div>
+                    <button type="submit" class="auth-btn"><i class="fas fa-user-graduate"></i> REGISTER STUDENT</button>
+                    <div id="adminRegisterStatus" class="request-status" style="margin-top: 15px; display: none;"></div>
+                </form>
+            </div>
+
+            <div class="glass-panel" style="padding: 25px;">
+                <h2 style="margin-bottom: 20px;"><i class="fas fa-user-times" style="color: var(--danger-glow);"></i> MANAGE SYSTEM USERS</h2>
+                <div class="table-wrapper">
+                    <table class="inventory-table" id="usersManagementTable">
+                        <thead>
+                            <tr><th>Name</th><th>Email</th><th>Role</th><th>Created Date</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="usersManagementBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- REGISTRATION APPROVAL REPORTING MODULE -->
+        <div id="registrationReportingModule" class="module-content" style="display: none;">
+            <div class="glass-panel" style="padding: 25px; margin-bottom: 25px;">
+                <h2 style="margin-bottom: 20px;"><i class="fas fa-chart-line" style="color: var(--glow-blue);"></i> REGISTRATION VERIFICATION REPORTS</h2>
+                
+                <div class="report-filters">
+                    <div class="filter-group">
+                        <label><i class="fas fa-calendar"></i> Time Period</label>
+                        <select id="reportTimeRange">
+                            <option value="day">Today</option>
+                            <option value="week" selected>This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+                    <button id="refreshReportBtn" class="analytics-refresh-btn"><i class="fas fa-sync-alt"></i> UPDATE REPORT</button>
+                </div>
+
+                <div class="analytics-metric-grid">
+                    <div class="analytics-metric-card">
+                        <div class="analytics-metric-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="analytics-metric-content">
+                            <div class="analytics-metric-label">Approved</div>
+                            <div class="analytics-metric-value" id="reportApprovedCount">0</div>
+                        </div>
+                    </div>
+                    <div class="analytics-metric-card">
+                        <div class="analytics-metric-icon"><i class="fas fa-times-circle"></i></div>
+                        <div class="analytics-metric-content">
+                            <div class="analytics-metric-label">Disapproved</div>
+                            <div class="analytics-metric-value" id="reportDisapprovedCount">0</div>
+                        </div>
+                    </div>
+                    <div class="analytics-metric-card">
+                        <div class="analytics-metric-icon"><i class="fas fa-clock"></i></div>
+                        <div class="analytics-metric-content">
+                            <div class="analytics-metric-label">Pending</div>
+                            <div class="analytics-metric-value" id="reportPendingCount">0</div>
+                        </div>
+                    </div>
+                    <div class="analytics-metric-card">
+                        <div class="analytics-metric-icon"><i class="fas fa-users"></i></div>
+                        <div class="analytics-metric-content">
+                            <div class="analytics-metric-label">Total Registered</div>
+                            <div class="analytics-metric-value" id="reportTotalCount">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-chart-container" style="margin-top: 20px;">
+                    <h3><i class="fas fa-chart-pie"></i> Registration Status Distribution</h3>
+                    <canvas id="registrationStatusChart"></canvas>
+                </div>
+
+                <div class="analytics-table-container" style="margin-top: 20px;">
+                    <h3><i class="fas fa-list"></i> Recent Verification Activity</h3>
+                    <div class="table-wrapper">
+                        <table class="analytics-table">
+                            <thead>
+                                <tr><th>Student Name</th><th>Index Number</th><th>Status</th><th>Reviewed By</th><th>Reason (if disapproved)</th><th>Review Date</th></tr>
+                            </thead>
+                            <tbody id="recentVerificationBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KEY TRACKING MODULE (Shared between admin/user - removed from inventory tabs) -->
+        <div id="keyTrackingModuleShared" class="module-content" style="display: none;">
+            <div class="key-tracking-container">
+                <div class="glass-panel" style="padding: 25px; margin-bottom: 25px;">
+                    <h2 style="margin-bottom: 20px;"><i class="fas fa-key" style="color: var(--glow-blue);"></i> KEY TRACKING · LOG MOVEMENT</h2>
+                    <form id="keyLogForm">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label><i class="fas fa-door-open"></i> Select Room Number</label>
+                                <select id="keyRoomSelect" required>
+                                    <option value="">-- Select Room --</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fas fa-user-graduate"></i> Select Student</label>
+                                <select id="keyStudentSelect" required>
+                                    <option value="">-- Select Student --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label><i class="fas fa-map-marker-alt"></i> Key Location</label>
+                                <select id="keyLocationSelect" required>
+                                    <option value="">-- Select Location --</option>
+                                    <option value="At the Lodge">At the Lodge (Porter's Desk)</option>
+                                    <option value="In the Room">In the Room</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fas fa-calendar"></i> Date & Time</label>
+                                <input type="datetime-local" id="keyDateTime" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label><i class="fas fa-arrow-right-to-bracket"></i> Action Type</label>
+                                <select id="keyActionType" required>
+                                    <option value="">-- Select Action --</option>
+                                    <option value="submitted">Key Submitted (Returned)</option>
+                                    <option value="collected">Key Collected (Taken)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fas fa-user"></i> Processed By</label>
+                                <input type="text" id="keyProcessedBy" placeholder="Staff Name" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group full-width">
+                                <label><i class="fas fa-sticky-note"></i> Notes (Optional)</label>
+                                <textarea id="keyNotes" rows="2" placeholder="Additional notes..."></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="auth-btn"><i class="fas fa-save"></i> LOG KEY MOVEMENT</button>
+                        <div id="keyLogStatus" class="request-status" style="margin-top: 15px; display: none;"></div>
+                    </form>
+                </div>
+
+                <div class="glass-panel" style="padding: 25px;">
+                    <h2 style="margin-bottom: 20px;"><i class="fas fa-history" style="color: var(--glow-blue);"></i> KEY MOVEMENT HISTORY</h2>
+                    <div class="table-wrapper">
+                        <table class="inventory-table" id="keyHistoryTable">
+                            <thead>
+                                <tr><th>Student Name</th><th>Room</th><th>Action</th><th>Location</th><th>Date & Time</th><th>Processed By</th><th>Submission Time</th><th>Collection Time</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="keyHistoryBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="glass-panel" style="padding: 25px; margin-top: 25px;">
+                    <h2 style="margin-bottom: 20px;"><i class="fas fa-chart-simple" style="color: var(--glow-blue);"></i> ROOM KEY STATUS SUMMARY</h2>
+                    <div class="table-wrapper">
+                        <table class="inventory-table" id="keyStatusTable">
+                            <thead>
+                                <tr><th>Room Number</th><th>Occupants</th><th>Key Location</th><th>Last Action</th><th>Last Updated</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="keyStatusBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDENT REGISTRATION MODULE (with verification status) -->
+        <div id="studentRegModule" class="module-content" style="display: none;">
+            <div class="glass-panel" style="padding: 25px;">
+                <h2 style="margin-bottom: 20px;"><i class="fas fa-user-graduate" style="color: var(--glow-blue);"></i> MY STUDENT REGISTRATION</h2>
+                
+                <!-- Verification Status Banner -->
+                <div id="verificationStatusBanner" class="verification-banner" style="margin-bottom: 20px;"></div>
+                
+                <div id="studentProfileView" style="display: none;">
+                    <div style="display: grid; grid-template-columns: 150px 1fr; gap: 20px;">
+                        <div id="studentProfilePhoto" style="text-align: center;">
+                            <i class="fas fa-user-circle" style="font-size: 120px; color: var(--glow-blue);"></i>
+                        </div>
+                        <div>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                                <div><label style="color: var(--text-secondary);">Full Name:</label><p id="viewStudentName" style="font-weight: bold;"></p></div>
+                                <div><label style="color: var(--text-secondary);">Index Number:</label><p id="viewStudentIndex"></p></div>
+                                <div><label style="color: var(--text-secondary);">Verification Status:</label><p id="viewVerificationStatus"></p></div>
+                                <div><label style="color: var(--text-secondary);">Disapproval Reason:</label><p id="viewDisapprovalReason"></p></div>
+                                <div><label style="color: var(--text-secondary);">Room Number:</label><p id="viewStudentRoom"></p></div>
+                                <div><label style="color: var(--text-secondary);">Department:</label><p id="viewStudentDept"></p></div>
+                                <div><label style="color: var(--text-secondary);">Program:</label><p id="viewStudentProgram"></p></div>
+                                <div><label style="color: var(--text-secondary);">Level:</label><p id="viewStudentLevel"></p></div>
+                                <div><label style="color: var(--text-secondary);">Email:</label><p id="viewStudentEmail"></p></div>
+                                <div><label style="color: var(--text-secondary);">Academic Year:</label><p id="viewStudentAcademicYear"></p></div>
+                                <div><label style="color: var(--text-secondary);">Status:</label><p id="viewStudentStatus"></p></div>
+                                <div><label style="color: var(--text-secondary);">Guardian Name:</label><p id="viewStudentGuardianName"></p></div>
+                                <div><label style="color: var(--text-secondary);">Guardian Address:</label><p id="viewStudentGuardianAddress"></p></div>
+                                <div><label style="color: var(--text-secondary);">Guardian Phone:</label><p id="viewStudentGuardianPhone"></p></div>
+                            </div>
+                            <div style="margin-top: 20px;">
+                                <button id="editStudentRegistrationBtn" class="auth-btn" style="background: var(--glow-purple);"><i class="fas fa-edit"></i> EDIT REGISTRATION</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="studentRegForm" style="display: none;">
+                    <div style="max-height: 500px; overflow-y: auto; padding-right: 10px;">
+                        <div class="form-group"><label><i class="fas fa-user"></i> Full Name</label><input type="text" id="editStudentName" required></div>
+                        <div class="form-group"><label><i class="fas fa-id-card"></i> Index Number</label><input type="text" id="editStudentIndex" required></div>
+                        <div class="form-group"><label><i class="fas fa-venus-mars"></i> Gender</label><select id="editStudentGender"><option value="Male">Male</option><option value="Female">Female</option></select></div>
+                        <div class="form-group"><label><i class="fas fa-door-open"></i> Room Number</label><input type="text" id="editStudentRoom" required></div>
+                        <div class="form-group"><label><i class="fas fa-building"></i> Department</label><input type="text" id="editStudentDepartment" required></div>
+                        <div class="form-group"><label><i class="fas fa-graduation-cap"></i> Program</label><input type="text" id="editStudentProgram" required></div>
+                        <div class="form-group"><label><i class="fas fa-layer-group"></i> Level</label><select id="editStudentLevel"><option value="100">100</option><option value="200">200</option><option value="300">300</option><option value="400">400</option></select></div>
+                        <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="editStudentEmail" required></div>
+                        <div class="form-group"><label><i class="fas fa-calendar"></i> Academic Year</label><input type="text" id="editStudentAcademicYear" placeholder="2024/2025" required></div>
+                        <div class="form-group"><label><i class="fas fa-home"></i> Status</label><select id="editStudentStatus"><option value="Residential">Residential</option><option value="Non-residential">Non-residential</option></select></div>
+                        <div class="form-group"><label><i class="fas fa-camera"></i> Picture Upload</label><input type="file" id="editStudentPicture" accept="image/*"></div>
+                        <div class="form-group"><label><i class="fas fa-receipt"></i> Payment Slip Upload</label><input type="file" id="editStudentPaymentSlip" accept="image/*,.pdf"></div>
+                        <h4>Guardian Details</h4>
+                        <div class="form-group"><label><i class="fas fa-user-friends"></i> Contact Person Name</label><input type="text" id="editStudentGuardianName" required></div>
+                        <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> Address</label><input type="text" id="editStudentGuardianAddress" required></div>
+                        <div class="form-group"><label><i class="fas fa-phone"></i> Telephone</label><input type="tel" id="editStudentGuardianPhone" required></div>
+                    </div>
+                    <div class="form-row" style="margin-top: 20px;">
+                        <button id="saveStudentUpdateBtn" class="auth-btn"><i class="fas fa-save"></i> SAVE UPDATES</button>
+                        <button id="cancelStudentEditBtn" class="auth-btn" style="background: transparent; border: 1px solid var(--danger-glow);">CANCEL</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDENT COMPLAINTS MODULE -->
+        <div id="studentComplaintsModule" class="module-content" style="display: none;">
+            <div class="glass-panel" style="padding: 25px;">
+                <h2 style="margin-bottom: 20px;"><i class="fas fa-list-alt" style="color: var(--glow-blue);"></i> MY COMPLAINTS · TRACKING</h2>
+                <div class="table-wrapper">
+                    <table class="inventory-table" id="studentComplaintsTable">
+                        <thead>
+                            <tr><th>ID</th><th>Category</th><th>Issue Description</th><th>Location</th><th>Status</th><th>Submitted</th><th>Acknowledged By</th><th>Est. Fix Time</th><th>Latest Update</th></tr>
+                        </thead>
+                        <tbody id="studentComplaintsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDENT NEW COMPLAINT MODULE -->
+        <div id="studentNewComplaintModule" class="module-content" style="display: none;">
+            <div class="glass-panel" style="padding: 25px;">
+                <h2 style="margin-bottom: 20px;"><i class="fas fa-plus-circle" style="color: var(--glow-blue);"></i> REPORT NEW COMPLAINT</h2>
+                <form id="newComplaintForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-tags"></i> Issue Category</label>
+                        <select id="complaintCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Cleaning issues">Cleaning Issues</option>
+                            <option value="Electrical Issues">Electrical Issues</option>
+                            <option value="Plumbing issues">Plumbing Issues</option>
+                            <option value="Carpentry Issues">Carpentry Issues</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-location-dot"></i> Location</label>
+                        <select id="complaintLocation" required>
+                            <option value="">Select Location</option>
+                            <option value="Washroom">Washroom</option>
+                            <option value="Room">Room</option>
+                            <option value="Corridor">Corridor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-file-alt"></i> Issue Description</label>
+                        <textarea id="complaintDescription" rows="4" placeholder="Please provide detailed description of the issue..." required style="width:100%; background:rgba(0,0,0,0.5); border:1px solid var(--glass-edge); border-radius:12px; padding:12px; color:white;"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <button type="submit" class="auth-btn"><i class="fas fa-paper-plane"></i> SUBMIT COMPLAINT</button>
+                        <button type="button" id="clearComplaintBtn" class="auth-btn" style="background: transparent; border: 1px solid var(--text-secondary);">CLEAR</button>
+                    </div>
+                    <div id="complaintSubmitStatus" class="request-status" style="margin-top: 15px;"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- STUDENT KEY TRACKING MODULE -->
+        <div id="studentKeyTrackingModule" class="module-content" style="display: none;">
+            <div class="glass-panel" style="padding: 25px;">
+                <h2 style="margin-bottom: 20px;"><i class="fas fa-key" style="color: var(--glow-blue);"></i> ROOM KEY STATUS</h2>
+                <div id="studentKeyStatusDisplay"></div>
+            </div>
+        </div>
+
+        <!-- QR Code Scanner Modal -->
+        <div id="qrScannerModal" class="modal" style="display: none; z-index: 2000;">
+            <div class="modal-content glass-panel" style="max-width: 500px;">
+                <div class="modal-header">
+                    <h2><i class="fas fa-qrcode"></i> SCAN QR CODE</h2>
+                    <p>Position QR code within the frame to scan</p>
+                </div>
+                <div id="qr-reader" style="width: 100%; margin: 20px 0;"></div>
+                <div id="qr-reader-results" class="qr-result" style="margin: 10px 0;"></div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button id="closeScannerBtn" class="auth-btn" style="background: transparent; border: 1px solid var(--danger-glow); color: var(--danger-glow);">CLOSE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code Display Modal -->
+        <div id="qrDisplayModal" class="modal" style="display: none; z-index: 2000;">
+            <div class="modal-content glass-panel" style="max-width: 400px; text-align: center;">
+                <div class="modal-header">
+                    <h2><i class="fas fa-qrcode"></i> ITEM QR CODE</h2>
+                    <p id="qrItemName">Item Name</p>
+                </div>
+                <div id="qrCodeContainer" style="margin: 20px auto; padding: 20px; background: white; border-radius: 10px; display: inline-block;">
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px; justify-content: center;">
+                    <button id="downloadQRBtn" class="auth-btn" style="flex: 1; background: var(--success-glow); color: var(--dark-bg);">
+                        <i class="fas fa-download"></i> DOWNLOAD
+                    </button>
+                    <button id="printQRBtn" class="auth-btn" style="flex: 1; background: var(--glow-blue); color: var(--dark-bg);">
+                        <i class="fas fa-print"></i> PRINT
+                    </button>
+                </div>
+                <button id="closeQRDisplayBtn" class="auth-btn" style="margin-top: 10px; background: transparent; border: 1px solid var(--danger-glow); color: var(--danger-glow);">
+                    CLOSE
+                </button>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div id="deleteModal" class="modal" style="display: none; z-index: 2000;">
+            <div class="modal-content glass-panel" style="max-width: 400px;">
+                <div class="modal-header"><h2 style="color: var(--danger-glow);"><i class="fas fa-exclamation-triangle"></i> CONFIRM DELETE</h2></div>
+                <div style="text-align: center; margin: 30px 0;"><p id="deleteModalMessage">Are you sure you want to delete this item?</p><p style="color: var(--danger-glow); margin-top: 10px;">This action cannot be undone!</p></div>
+                <div style="display: flex; gap: 10px;"><button id="confirmDeleteBtn" class="auth-btn" style="background: var(--danger-glow);">DELETE</button><button id="cancelDeleteBtn" class="auth-btn" style="background: transparent; border: 1px solid var(--text-secondary);">CANCEL</button></div>
+            </div>
+        </div>
+
+        <!-- Complaint Update Modal -->
+        <div id="complaintUpdateModal" class="modal" style="display: none; z-index: 2000;">
+            <div class="modal-content glass-panel" style="max-width: 500px;">
+                <div class="modal-header">
+                    <h2><i class="fas fa-pen"></i> UPDATE COMPLAINT STATUS</h2>
+                </div>
+                <div id="complaintUpdateForm">
+                    <input type="hidden" id="updateComplaintId">
+                    <div class="form-group">
+                        <label><i class="fas fa-check-circle"></i> Acknowledge Complaint</label>
+                        <select id="complaintAcknowledge" class="form-control">
+                            <option value="pending">Pending</option>
+                            <option value="acknowledged">Acknowledged</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> Estimated Fix Time</label>
+                        <input type="datetime-local" id="complaintEstFixTime" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-info-circle"></i> Update Message</label>
+                        <textarea id="complaintUpdateMessage" rows="3" placeholder="Add update about the complaint status..." class="form-control" style="width:100%; background:rgba(0,0,0,0.5); border:1px solid var(--glass-edge); border-radius:12px; padding:12px; color:white;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-flag-checkered"></i> Overall Status</label>
+                        <select id="complaintOverallStatus" class="form-control">
+                            <option value="pending">Pending</option>
+                            <option value="acknowledged">Acknowledged</option>
+                            <option value="in progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <button id="submitComplaintUpdateBtn" class="auth-btn"><i class="fas fa-save"></i> SAVE UPDATE</button>
+                        <button id="closeComplaintModalBtn" class="auth-btn" style="background: transparent; border: 1px solid var(--danger-glow);">CANCEL</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-crown"></i> Ghartey Hall Management System · intelligent management · all times displayed in system log
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
